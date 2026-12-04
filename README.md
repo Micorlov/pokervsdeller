@@ -21,7 +21,7 @@ Install the development build on a phone: `adb install -r artifacts/android/show
 
 ```sh
 SHOWDOWN_KEYSTORE_PROPERTIES=~/AndroidKeys/pokervsdeller/credentials/keystore.properties \
-SHOWDOWN_VERSION_CODE=5 SHOWDOWN_VERSION_NAME=2.0.0 ./scripts/unity.sh aab
+SHOWDOWN_VERSION_CODE=7 SHOWDOWN_VERSION_NAME=2.0.2 ./scripts/unity.sh aab
 ```
 
 `keystore.properties` holds `storeFile`, `storePassword`, `keyAlias`, `keyPassword`. The bundle must carry the upload
