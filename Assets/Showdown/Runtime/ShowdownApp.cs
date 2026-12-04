@@ -1,3 +1,4 @@
+using System;
 using Showdown.Game;
 using Showdown.Qa;
 using Showdown.UI;
@@ -21,6 +22,33 @@ namespace Showdown
         private void Start()
         {
             GameBootstrap.Create(UiHost.Instance);
+
+            var storage = new PlayerPrefsStore();
+            // QA captures drive the screens unattended, so they skip the first-launch question.
+            if (TermsStore.IsAccepted(storage) || QaScenarios.Requested != null || QaCapture.Requested)
+            {
+                OpenApp();
+                return;
+            }
+
+            AcceptScreen gate = null;
+            Action<float> back = _ =>
+            {
+                if (Input.GetKeyDown(KeyCode.Escape)) Application.Quit();
+            };
+            gate = new AcceptScreen(() =>
+            {
+                TermsStore.Accept(storage);
+                UiHost.Frame -= back;
+                gate.RemoveFromHierarchy();
+                OpenApp();
+            });
+            UiHost.Frame += back;
+            UiHost.Instance.SafeRoot.Add(gate);
+        }
+
+        private void OpenApp()
+        {
             root = new AppRoot(UiHost.Instance.SafeRoot);
             AppServices.Navigator = root;
 

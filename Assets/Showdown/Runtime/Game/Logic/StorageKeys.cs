@@ -13,6 +13,8 @@ namespace Showdown.Game
         public const string Settings = Namespace + ".settings";
         public const string DailyBonus = Namespace + ".dailyBonus";
 
+        public const string TermsAccepted = "showdown.termsAccepted";
+
         /// <summary>Set once the one-time import of the old app's storage has run, so it never runs twice.</summary>
         public const string LegacyImportDone = "showdown.legacyImportDone";
 
