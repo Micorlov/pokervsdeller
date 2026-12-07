@@ -1,3 +1,4 @@
+using Orlov.CrossPromo;
 using Showdown.Domain;
 using Showdown.Game;
 using UnityEngine;
@@ -167,7 +168,7 @@ namespace Showdown.UI
         /// <summary>An open question closes first; then back does what the on-screen back (or home) button does. On Home it leaves the app.</summary>
         private void HandleBack()
         {
-            if (ConfirmDialog.DismissOpen()) return;
+            if (Bj21Promo.Close() || ConfirmDialog.DismissOpen()) return;
             switch (displayed)
             {
                 case ScreenName.Table:

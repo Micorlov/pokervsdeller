@@ -17,9 +17,9 @@ namespace Showdown.EditorTools
         public const string PackageId = "com.micorlov.pokervsdealer";
         public const string ScenePath = "Assets/Showdown/Scenes/Showdown.unity";
 
-        private const string DefaultVersionName = "2.0.2";
+        private const string DefaultVersionName = "2.0.3";
         /// <summary>The Expo build shipped versionCode 4; Play only accepts a higher one.</summary>
-        private const int DefaultVersionCode = 7;
+        private const int DefaultVersionCode = 8;
         /// <summary>VibrationEffect (haptics) needs API 26, which is also Unity 6.5's own floor.</summary>
         private const int MinSdk = 26;
         private const int TargetSdk = 36;

@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using Orlov.CrossPromo;
 using Showdown.Game;
 using Showdown.Qa;
 using Showdown.UI;
@@ -22,6 +24,7 @@ namespace Showdown
         private void Start()
         {
             GameBootstrap.Create(UiHost.Instance);
+            Bj21Promo.Init("pokervsdealer");
 
             var storage = new PlayerPrefsStore();
             // QA captures drive the screens unattended, so they skip the first-launch question.
@@ -54,6 +57,18 @@ namespace Showdown
 
             string scenario = QaScenarios.Requested;
             if (scenario != null) StartCoroutine(QaScenarios.Run(scenario));
+            else if (!QaCapture.Requested) StartCoroutine(AutoPromo());
+        }
+
+        /// <summary>
+        /// One try per launch, 2 s after Home is up. This build shows no ads, so the only guards are: still on a
+        /// loaded Home and no question dialog open.
+        /// </summary>
+        private IEnumerator AutoPromo()
+        {
+            yield return new WaitForSecondsRealtime(2f);
+            Bj21Promo.TryAutoShow(() => root.Current == ScreenName.Home && AppServices.Table.BankrollLoaded
+                                        && ConfirmDialog.Open == null);
         }
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using Orlov.CrossPromo;
 using Showdown.Domain;
 using Showdown.Game;
 using UnityEngine;
@@ -53,6 +54,7 @@ namespace Showdown.UI
                 HintSize, Theme.Colors.TextMuted).SetLineHeight(HintSize, HintLineHeight);
 
             var actions = Ui.AddAll(Ui.View(), Theme.Spacing.Sm,
+                new PubButton("More games", Bj21Promo.ShowCard, PubButtonVariant.Secondary),
                 new PubButton("Reset bankroll", ConfirmReset, PubButtonVariant.Danger),
                 new PubButton("Back", onBack, PubButtonVariant.Secondary));
 
