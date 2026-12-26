@@ -30,20 +30,32 @@ async function screenshot(source, lines, name) {
 }
 async function main() {
   fs.mkdirSync(out,{recursive:true});
-  for(let i=0;i<plan.length;i++) await screenshot(...plan[i],`screenshot-${String(i+1).padStart(2,'0')}`);
-  const fg = svg(1024,500, `<svg x="34" y="30" width="350" height="350" viewBox="0 0 1024 1024"><g transform="translate(512 512) scale(1.78) translate(-468 -599)">${cards}</g></svg><text x="400" y="170" font-family="Arial,sans-serif" font-size="60" font-weight="700" fill="white">Poker vs Dealer</text><text x="402" y="242" font-family="Arial,sans-serif" font-size="32" fill="#FFC93C">One hand. Two contests.</text><text x="402" y="305" font-family="Arial,sans-serif" font-size="28" fill="white">Offline • Play-money chips</text>`);
+  const copy=JSON.parse(fs.readFileSync(path.join(aso,'metadata/en-US/listing.json')));
+  const [brand, variant] = copy.title.split(': ');
+  if (!brand || !variant) throw new Error('Expected a two-part title for the feature graphic');
+  const fg = svg(1024,500, `
+    <svg x="42" y="72" width="350" height="350" viewBox="0 0 1024 1024">
+      <g transform="translate(512 512) scale(1.78) translate(-468 -599)">${cards}</g>
+    </svg>
+    <g font-family="Arial, sans-serif" font-weight="700">
+      <text x="420" y="192" font-size="75" fill="white">${esc(brand)}:</text>
+      <text x="420" y="276" font-size="75" fill="#FFD164">${esc(variant)}</text>
+      <text x="423" y="350" font-size="31" font-weight="400" fill="white">Beat the dealer. Take the pot.</text>
+    </g>`);
   fs.writeFileSync(path.join(out,'featureGraphic.svg'),fg);
   await sharp(Buffer.from(fg)).removeAlpha().png().toFile(path.join(out,'featureGraphic.png'));
-  await screenshot('03',['One hand.', 'Two contests.'],'first-screenshot-challenger');
-  fs.writeFileSync(path.join(out,'captions.json'),JSON.stringify(plan.map(([source,lines],i)=>({sequence:i+1,source,caption:lines.join(' ')})),null,2)+'\n');
-  const copy=JSON.parse(fs.readFileSync(path.join(aso,'metadata/en-US/listing.json')));
   const counts={};
   for(const [field,limit] of [['title',30],['shortDescription',80],['fullDescription',4000]]) {
     counts[field]=copy[field].length;
     if(!counts[field]||counts[field]>limit) throw Error(field+' limit');
     fs.writeFileSync(path.join(aso,'metadata/en-US',field+'.txt'),copy[field]+'\n');
   }
-  fs.writeFileSync(path.join(aso,'index.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Poker vs Dealer — ASO review</title><style>body{max-width:1300px;margin:40px auto;padding:24px;background:#f5f4ed;font:18px Arial;color:#132c20}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}.grid img{width:100%;border-radius:12px}pre{white-space:pre-wrap;line-height:1.5;font:inherit}a{color:#075b36}</style><h1>${esc(copy.title)}</h1><p>${esc(copy.shortDescription)}</p><p>Production v3 screenshots. Version 4 with new dealer artwork has been submitted; production approval is pending.</p><img style="width:100%;max-width:1024px" src="creative/en-US/featureGraphic.png" alt="Feature graphic"><h2>Six screenshots</h2><div class="grid">${plan.map(([_,lines],i)=>`<div><p>${esc(lines.join(' '))}</p><a href="creative/en-US/screenshot-${String(i+1).padStart(2,'0')}.html"><img src="creative/en-US/screenshot-${String(i+1).padStart(2,'0')}.png" alt="${esc(lines.join(' '))}"></a></div>`).join('')}</div><h2>Description</h2><pre>${esc(copy.fullDescription)}</pre><p><a href="calendar.md">90-day calendar</a> · <a href="reports/baseline.md">Baseline</a></p></html>`);
+  fs.writeFileSync(path.join(aso,'index.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(copy.title)} — ASO review</title><style>body{max-width:1300px;margin:40px auto;padding:24px;background:#f5f4ed;font:18px Arial;color:#132c20}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}.grid img{width:100%;border-radius:12px}pre{white-space:pre-wrap;line-height:1.5;font:inherit}a{color:#075b36}</style><h1>${esc(copy.title)}</h1><p>${esc(copy.shortDescription)}</p><p>Showdown store listing. Screenshots below are archived production captures.</p><img style="width:100%;max-width:1024px" src="creative/en-US/featureGraphic.png" alt="Feature graphic"><h2>Six screenshots</h2><div class="grid">${plan.map(([_,lines],i)=>`<div><p>${esc(lines.join(' '))}</p><a href="creative/en-US/screenshot-${String(i+1).padStart(2,'0')}.html"><img src="creative/en-US/screenshot-${String(i+1).padStart(2,'0')}.png" alt="${esc(lines.join(' '))}"></a></div>`).join('')}</div><h2>Description</h2><pre>${esc(copy.fullDescription)}</pre><p><a href="calendar.md">90-day calendar</a> · <a href="reports/baseline.md">Baseline</a></p></html>`);
+  fs.copyFileSync(path.join(out,'featureGraphic.png'), path.join(root,'store/out/feature-graphic-1024x500.png'));
+  if (process.argv.includes('--feature-only')) return;
+  for(let i=0;i<plan.length;i++) await screenshot(...plan[i],`screenshot-${String(i+1).padStart(2,'0')}`);
+  await screenshot('03',['One hand.', 'Two contests.'],'first-screenshot-challenger');
+  fs.writeFileSync(path.join(out,'captions.json'),JSON.stringify(plan.map(([source,lines],i)=>({sequence:i+1,source,caption:lines.join(' ')})),null,2)+'\n');
   const entries=[];
   for(const [source] of plan) {
     const xml=fs.readFileSync(path.join(aso,'sources/en-US',source+'.xml'),'utf8');

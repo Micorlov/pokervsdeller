@@ -1,0 +1,17 @@
+/Library/
+/Temp/
+/Logs/
+/Builds/
+/UserSettings/
+/obj/
+/.vs/
+*.csproj
+*.sln*
+*.user
+*.keystore
+*.apk
+*.aab
+/MemoryCaptures/
+/.utmp/
+/Firebase/google-services.json
+/Firebase/GoogleService-Info.plist

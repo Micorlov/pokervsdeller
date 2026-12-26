@@ -1,4 +1,12 @@
-# Poker vs Dealer ASO and dealer update
+# Poker Offline: 5 Card Draw — Google Play
+
+The December 26, 2026 Unity release 3.0.0 (9) was submitted to 100% of production. The Publisher API reported IN_REVIEW. Use [the Unity assets](../unity-v9/) for this release. The older creative folder and generation scripts refer to Showdown. The Play listing uses eight phone screenshots. Only the English locale is available. The [unlisted preview](https://www.youtube.com/watch?v=c-jpjloQOQI) was saved and verified in the en-US Play listing.
+
+## Earlier listing
+
+The December 26, 2026 rename keeps the existing package. The en-US listing describes the published Showdown game (version code 8). The local Unity game uses different rules. Update the description and screenshots together when shipping Unity. Use `store/src/build-icons.sh` for icons and `node scripts/aso-creative.cjs --feature-only` for the banner. Do not replace live screenshots with the archived ones in this folder.
+
+## Historical notes from October 2026
 
 Package: `com.micorlov.pokervsdealer`. Status checked October 3, 2026.
 
@@ -20,4 +28,4 @@ The full pre-submission listing and artwork are in `backups/20261003T165952Z/`. 
 
 Use `scripts/aso-play.py` for backed-up, validated listing operations. It serializes operations with a lock and requires review status for publishing. The older `scripts/play-listing.py` contains outdated copy/assets and must not be used for this package's current listing. Capture tools target only the disposable test emulator; never replace the production captures with unreleased version-4 screens.
 
-`scripts/play-production-release.py` inspects the verified version-4 artifact by default. `--submit` requires explicit production-release authorization, backs up track/country/bundle state, checks the exact artifact hash, validates the production update and preserves other tracks and country availability. Release notes are versioned under `store/release-notes/`.
+Release notes are versioned under `store/release-notes/`.

@@ -49,7 +49,7 @@ render "$OUT/feature-graphic-1024x500.png" 1024 500 "
     <g transform='translate(512 512) scale(1.78) translate(-468 -599)'>$MARK</g>
   </svg>
   <div>
-    <div class='display' style='font-size:72px;line-height:0.98;letter-spacing:-2.6px'>Poker vs&nbsp;Dealer</div>
+    <div class='display' style='font-size:62px;line-height:1.05;letter-spacing:-2px'>Poker Offline:<br>5 Card Draw</div>
     <div style='width:78px;height:6px;border-radius:3px;background:#FFC93C;margin:24px 0 20px'></div>
     <div class='body' style='font-size:27px;line-height:1.34;font-weight:500'>Beat the house&rsquo;s climb<br>&mdash; and the whole table.</div>
   </div>
