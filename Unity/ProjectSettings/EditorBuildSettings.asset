@@ -1,0 +1,12 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Showdown.unity
+    guid: 2996b9986d3e54a86ab0201ff888c1ab
+  m_configObjects: {}
+  m_UseUCBPForAssetBundles: 0

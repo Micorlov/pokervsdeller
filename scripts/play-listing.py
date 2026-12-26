@@ -26,7 +26,7 @@ SCOPE = "https://www.googleapis.com/auth/androidpublisher"
 DEFAULT_CREDENTIALS = os.path.expanduser("~/.config/mcp/google-play-service-account.json")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-TITLE = "Poker vs Dealer"
+TITLE = "Poker Offline: 5 Card Draw"
 LISTING_DIR = os.path.join(ROOT, "store", "listing")
 OUT_DIR = os.path.join(ROOT, "store", "out")
 MANIFEST = os.path.join(ROOT, "store", "src", "screenshots.txt")

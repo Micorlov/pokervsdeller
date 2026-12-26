@@ -1,4 +1,10 @@
-# Poker vs Dealer — Unity project
+# Poker Offline: 5 Card Draw
+
+The current game lives in `Unity/`. Follow [its build and verification guide](Unity/README.md) with Unity 6000.3.25f1. Keep signing keys, passwords and Firebase configuration files local.
+
+# Poker vs Dealer — earlier Unity project at the repository root
+
+The instructions below apply only to the root Showdown project.
 
 Unity **6000.5.8f1**, UI Toolkit (runtime UI built in code), C# 9, Android package `com.micorlov.pokervsdealer`.
 The game was originally an Expo/React-Native app; the Unity port keeps its rules, copy, layout and look.

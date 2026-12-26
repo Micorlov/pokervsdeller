@@ -1,4 +1,4 @@
-# Poker vs Dealer — 90-day ASO calendar
+# Poker Offline: 5 Card Draw — 90-day ASO calendar
 
 Start: 2026-10-03. Day 90 assessment: 2026-12-31.
 

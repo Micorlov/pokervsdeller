@@ -1,9 +1,15 @@
-# Poker vs Dealer (Showdown)
+# Poker Offline: 5 Card Draw
+
+Open [Unity/](Unity/) in Unity **6000.3.25f1** for the current game. Open `Assets/Showdown.unity` inside that project and press Play. The [game guide](Unity/README.md) covers setup, Firebase configuration, builds and automated checks. The [version 9 store assets](store/unity-v9/) accompany this release.
+
+## Earlier Unity project — Poker vs Dealer (Showdown)
+
+The repository root contains the earlier Showdown game. The instructions below apply only to that project.
 
 A free, offline casino card game: beat the dealer's five-card climb and the two regulars at the table. Play money,
 always topped up — no ads, no purchases. Built with Unity 6 for Android.
 
-## Build
+### Build
 
 Requires Unity **6000.5.8f1** with Android Build Support (the Editor's bundled SDK, NDK and JDK are used).
 
@@ -26,11 +32,9 @@ SHOWDOWN_VERSION_CODE=8 SHOWDOWN_VERSION_NAME=2.0.3 ./scripts/unity.sh aab
 
 `keystore.properties` holds `storeFile`, `storePassword`, `keyAlias`, `keyPassword`. The bundle must carry the upload
 certificate with SHA-256 `93c9af8e…36f5` (check with the JDK's `keytool -printcert -jarfile <aab>`).
-Upload with `python3 scripts/play-upload.py --aab artifacts/android/showdown-release.aab`;
-`scripts/play-production-release.py` still points at the old Expo output path (`android/app/build/...`) and needs
-updating before it is used with a Unity bundle. `versionCode` has to be higher than the last Play upload every time.
+The Play release script accepts a signed bundle via `--aab`. Each upload requires a higher version code than the previous Play upload.
 
-## Test without a device
+### Test without a device
 
 Fast checks that need no Unity process:
 
@@ -49,13 +53,13 @@ scripts/qa.sh mine table-kicker    # table-kicker | table-kicker-picked | table-
                                    # table-forge | table-bailed | table-result
 ```
 
-## Existing players
+### Existing players
 
 The Unity build ships under the same package and signing key as the Expo build, so it updates the live listing. On the
 first launch it copies the old bankroll, record, settings and daily-bonus day out of the Expo app's AsyncStorage
 (`RKStorage` SQLite database) into its own storage, once. This is Android-only code and needs checking on a phone that
 has the old build installed.
 
-## Layout
+### Layout
 
 See `AGENTS.md`. Store assets, ASO material and Play upload scripts live in `store/` and `scripts/`.
